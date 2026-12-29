@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/components/AuthProvider";
-import { BankPicker, Mono } from "@/components/BankPicker";
+import { BankPicker } from "@/components/BankPicker";
 import { Guard } from "@/components/Guard";
 import { track } from "@/lib/analytics";
 import { addCase, statusText, type BankAppSays, type Case } from "@/lib/case";
@@ -12,6 +12,7 @@ import { watchGuest } from "@/lib/guest";
 import { withNext } from "@/lib/next";
 import { isNip, TYPE_LABEL, TYPES, type PayType } from "@/lib/payments";
 import { readSettings } from "@/lib/settings";
+import { BankField } from "@/components/BankField";
 
 /* ---------- small helpers ---------- */
 
@@ -349,8 +350,11 @@ export default function Report() {
         {step === 3 && (
           <>
             <div className="rp-banks">
-              <span className="rp-lb">Sending bank</span>
-              <BankBox value={from} onClick={() => setPicking("from")} />
+              <BankField
+                label="Sending bank"
+                value={from}
+                onClick={() => setPicking("from")}
+              />
               <div className="rp-swap">
                 <button
                   type="button"
@@ -364,8 +368,11 @@ export default function Report() {
                   <Swap />
                 </button>
               </div>
-              <span className="rp-lb">{TO_LABEL(t)}</span>
-              <BankBox value={to} onClick={() => setPicking("to")} />
+              <BankField
+                label={TO_LABEL(t)}
+                value={to}
+                onClick={() => setPicking("to")}
+              />
               {t === "ATM" && (
                 <>
                   <span className="rp-lb" style={{ marginTop: 12 }}>
@@ -502,24 +509,6 @@ export default function Report() {
         />
       )}
     </Guard>
-  );
-}
-
-function BankBox({ value, onClick }: { value: string; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      className={`rp-bank${value ? " set" : ""}`}
-      onClick={onClick}
-    >
-      {value ? (
-        <Mono name={value} />
-      ) : (
-        <span className="rp-bank-empty" aria-hidden />
-      )}
-      <span className="rp-bank-name">{value || "Choose bank"}</span>
-      <Chev />
-    </button>
   );
 }
 
